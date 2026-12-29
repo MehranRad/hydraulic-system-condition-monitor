@@ -54,7 +54,6 @@ def test_scaler_standardizes_and_zeroes_constant_columns():
     assert Z[:, 0].std() == pytest.approx(1.0)
     assert np.all(Z[:, 1] == 0.0)
     assert preprocessing.verify_standardization(Z, scaler)["ok"]
-    # a single cycle (1D) transforms to the same shape
     assert scaler.transform(X[0]).shape == (2,)
 
 
@@ -95,7 +94,6 @@ def test_healthy_reference_and_faulty_mask():
     profile = np.array(
         [[100, 100, 0, 130, 0], [100, 100, 0, 130, 1], [3, 100, 0, 130, 0]], dtype=float
     )
-    # reference needs healthy *and* stable; faulty only looks at equipment
     assert healthy_reference.healthy_mask(profile).tolist() == [True, False, False]
     assert healthy_reference.faulty_mask(profile).tolist() == [False, False, True]
     Z = np.array([[0.0, 0.0], [2.0, 0.0], [0.0, 3.0]])

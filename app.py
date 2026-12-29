@@ -23,7 +23,7 @@ except (FileNotFoundError, ValueError) as error:
     st.error(str(error))
     st.info("فایل‌های دیتاست (PS1.txt تا SE.txt و profile.txt) را داخل پوشه data بگذارید یا مسیر پوشه را در سایدبار وارد کنید.")
     st.stop()
-    raise SystemExit(str(error))  # unreachable under Streamlit; st.stop() halts first
+    raise SystemExit(str(error))
 
 dataset_ok = is_valid(validate_dataset(dataset))
 if not dataset_ok:
